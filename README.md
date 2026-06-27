@@ -1,59 +1,83 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+Biblioteca Virtual
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Proyecto Laravel con migraciones, modelos, controladores API, rutas y login/registro en español.
 
-## About Laravel
+Tablas del proyecto:
+- alumnos
+- profesores
+- cursos
+- horarios
+- matriculas
+- curso_profesor (tabla intermedia entre cursos y profesores)
+- notas
+- asistencias
+- pagos
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Relaciones que usé:
+- belongsTo: Horarios pertenece a Curso, Matriculas pertenece a Alumno y a Curso, Notas pertenece a Matricula, Asistencias pertenece a Matricula y a Horario, Pagos pertenece a Alumno
+- hasMany: Alumno tiene muchas Matriculas y Pagos, Curso tiene muchos Horarios y Matriculas, Matricula tiene muchas Notas y Asistencias, Horario tiene muchas Asistencias
+- belongsToMany: Alumno y Curso (a traves de matriculas), Curso y Profesor (a traves de curso_profesor)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Como instalar el proyecto:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Clonar el repositorio
+git clone https://github.com/oswaldoanton458-alt/biblioteca_virtual.git
+cd biblioteca_virtual
 
-## Learning Laravel
+2. Instalar dependencias de PHP
+composer install
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+3. Configurar el .env
+cp .env.example .env
+php artisan key:generate
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Despues abrir el .env y poner los datos de la base de datos:
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=biblioteca_virtual
+DB_USERNAME=root
+DB_PASSWORD=
 
-## Laravel Sponsors
+4. Crear la base de datos en MySQL
+CREATE DATABASE biblioteca_virtual;
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+5. Correr las migraciones
+php artisan migrate
 
-### Premium Partners
+6. Revisar que el archivo bootstrap/app.php tenga la ruta de la api, dentro de withRouting():
+api: __DIR__.'/../routes/api.php',
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+7. Instalar dependencias de Node
+npm install
+npm run dev
 
-## Contributing
+8. Instalar el login y registro con Laravel UI
+composer require laravel/ui
+php artisan ui bootstrap --auth
+npm install
+npm run dev
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+9. Correr el proyecto
+php artisan serve
 
-## Code of Conduct
+10. Probar en el navegador
+Login: http://127.0.0.1:8000/login
+Registro: http://127.0.0.1:8000/register
+Prueba de api: http://127.0.0.1:8000/api/test
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Rutas de la api:
+/api/alumnos
+/api/profesores
+/api/cursos
+/api/horarios
+/api/matriculas
+/api/notas
+/api/asistencias
+/api/pagos
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Notas:
+- estado en asistencias solo puede ser presente, tardanza o ausente
+- estado en pagos solo puede ser pagado o pendiente
+- calificacion en notas va de 0 a 20
+- la fecha de matricula tiene que ser minimo 7 dias despues de la fecha actual
