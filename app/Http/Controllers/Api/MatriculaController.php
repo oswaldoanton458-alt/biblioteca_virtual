@@ -13,12 +13,12 @@ class MatriculaController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    {
-        return response()->json(
-            Matriculas::all(),
-            200
-        );
-    }
+{
+    return response()->json(
+        Matriculas::with(['alumno', 'curso'])->get(),
+        200
+    );
+}
 
     /**
      * Store a newly created resource in storage.
@@ -43,17 +43,17 @@ class MatriculaController extends Controller
      * Display the specified resource.
      */
     public function show(string $id)
-    {
-        $matricula = Matriculas::find($id);
+{
+    $matricula = Matriculas::with(['alumno', 'curso'])->find($id);
 
-        if (!$matricula) {
-            return response()->json([
-                'message' => 'Matricula no encontrado'
-            ], 404);
-        }
-
-        return response()->json($matricula);
+    if (!$matricula) {
+        return response()->json([
+            'message' => 'Matricula no encontrado'
+        ], 404);
     }
+
+    return response()->json($matricula);
+}
 
     /**
      * Update the specified resource in storage.

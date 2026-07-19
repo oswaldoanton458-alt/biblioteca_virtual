@@ -16,12 +16,12 @@ class Cursos extends Model
 
     public function horarios()
     {
-        return $this->hasMany(Horarios::class);
+        return $this->hasMany(Horarios::class, 'curso_id');
     }
 
     public function matriculas()
     {
-        return $this->hasMany(Matriculas::class);
+        return $this->hasMany(Matriculas::class, 'curso_id');
     }
 
     public function alumnos()
