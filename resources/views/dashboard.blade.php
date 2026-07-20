@@ -19,7 +19,7 @@
                 <i class="bi bi-people" style="font-size: 3rem; opacity: 0.5;"></i>
             </div>
             <div class="card-footer bg-transparent border-0">
-                <a href="{{ route('alumnos.index') }}" class="text-white text-decoration-none">
+                <a href="{{ route('dashboard.alumnos') }}" class="text-white text-decoration-none">
                     Ver detalle <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
@@ -36,7 +36,7 @@
                 <i class="bi bi-person-badge" style="font-size: 3rem; opacity: 0.5;"></i>
             </div>
             <div class="card-footer bg-transparent border-0">
-                <a href="{{ route('profesores.index') }}" class="text-white text-decoration-none">
+                <a href="{{ route('dashboard.profesores') }}" class="text-white text-decoration-none">
                     Ver detalle <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
@@ -53,7 +53,7 @@
                 <i class="bi bi-journal-bookmark" style="font-size: 3rem; opacity: 0.5;"></i>
             </div>
             <div class="card-footer bg-transparent border-0">
-                <a href="{{ route('cursos.index') }}" class="text-white text-decoration-none">
+                <a href="{{ route('dashboard.cursos') }}" class="text-white text-decoration-none">
                     Ver detalle <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
@@ -70,7 +70,7 @@
                 <i class="bi bi-clipboard-check" style="font-size: 3rem; opacity: 0.5;"></i>
             </div>
             <div class="card-footer bg-transparent border-0">
-                <a href="{{ route('matriculas.index') }}" class="text-white text-decoration-none">
+                <a href="{{ route('dashboard.matriculas') }}" class="text-white text-decoration-none">
                     Ver detalle <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
